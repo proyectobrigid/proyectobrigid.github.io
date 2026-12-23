@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Y si Chile hiciera lo que hizo Irlanda? · Proyecto BRIGID</title>
+<meta name="description" content="Irlanda bajó su desempleo de 16 % a 4 % en siete años. Elige qué copiaría Chile y mira qué podría pasar.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Proyecto BRIGID">
+<meta property="og:title" content="¿Y si Chile hiciera lo que hizo Irlanda?">
+<meta property="og:description" content="Elige qué copiaría Chile y mira cuántos empleos podría ganar.">
+<meta property="og:url" content="https://proyectobrigid.github.io/v2/">
+<meta property="og:image" content="https://proyectobrigid.github.io/v2/vista-previa.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%23006955'/%3E%3Cpath d='M2 13 7 5l3 4 1.500-2L14 13z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header><div class="ancho"><img src="brigid.webp" alt="Proyecto BRIGID">
+  <nav aria-label="Secciones"><a href="#medidas">Medidas</a><a href="#impuestos">Impuestos</a><a href="#comparar">Comparar</a><a href="#fuentes">Fuentes</a></nav>
+</div></header>
+
+<main>
+<section class="portada"><div id="art" aria-hidden="true"></div><div class="ancho">
+  <p class="banderas"><i class="irlanda"></i>Irlanda <span aria-hidden="true">×</span> <i class="chile"></i>Chile</p>
+  <h1>¿Y si Chile hiciera lo que hizo Irlanda?</h1>
+  <p>En siete años, Irlanda pasó de 16 a 4 personas sin trabajo de cada 100.</p>
+</div></section>
+
+<!-- Las dos calculadoras, como en la versión 1 -->
+<div class="ancho"><div id="modos" role="radiogroup" aria-label="Elige una calculadora">
+  <label><input type="radio" name="modo" value="medidas" checked><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h10M19 7h2M3 17h2M11 17h10"/><circle cx="16" cy="7" r="3"/><circle cx="8" cy="17" r="3"/></svg><b>Medidas<small>Cinco cambios a la vez</small></b></span></label>
+  <label><input type="radio" name="modo" value="impuestos"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></svg><b>Impuestos<small>Una rebaja, año a año</small></b></span></label>
+</div></div>
+
+<!-- Calculadora 1: medidas. Izquierda: lo que se elige (lo dibuja app.js). Derecha: el resultado. -->
+<div id="medidas">
+<div class="ancho paneles">
+<section class="tarjeta elegir">
+  <div class="titulo"><h2>Elige qué cambiar</h2><button type="button" class="enlace" id="reiniciar">Reiniciar</button></div>
+  <noscript><p>Para usar el simulador, activa JavaScript en tu navegador.</p></noscript>
+  <div class="mandos" id="elige-medidas"></div>
+  <div class="acciones"><button type="button" class="boton claro" id="guardar">Guardar</button><button type="button" class="boton compartir">Compartir</button></div>
+  <input class="copia" readonly hidden aria-label="Enlace a tu plan">
+</section>
+
+<section class="tarjeta resultado">
+  <div class="titulo"><h2>Qué pasaría en Chile</h2><span class="etiqueta">En 10 años</span></div>
+  <p class="cifra"><b id="empleos">0</b> empleos más</p>
+  <p class="detalle" id="rango"></p>
+  <div class="escalera" id="escalera"></div>
+  <button type="button" class="enlace" id="aportes">Ver qué aporta cada medida</button>
+  <dl class="datos">
+    <div><dt>Sin trabajo</dt><dd>9 <i>→</i> <span id="sin"></span></dd><dd class="nota">de cada 100 personas</dd></div>
+    <div><dt>Inversión</dt><dd><span id="inversion"></span></dd><dd class="nota">por cada $100 de hoy</dd></div>
+    <div><dt>Costo público</dt><dd id="costo"></dd><dd class="nota" id="costo-nota"></dd></div>
+    <div><dt>Dificultad</dt><dd id="dificultad"></dd><dd class="nota">para aplicarlo</dd></div>
+    <div><dt>Plazo</dt><dd id="plazo"></dd><dd class="nota">para aplicarlo todo</dd></div>
+  </dl>
+</section>
+</div>
+
+<section class="ancho tarjeta comparar" id="comparar">
+  <div class="titulo"><h2>Compara planes</h2><button type="button" class="enlace" id="bajar-planes">Descargar</button></div>
+  <p class="frente" id="frente"></p>
+  <ul class="lista" id="planes"></ul>
+</section>
+</div>
+
+<!-- Calculadora 2: una rebaja del impuesto, año a año -->
+<div id="impuestos" hidden>
+<div class="ancho paneles">
+<section class="tarjeta elegir">
+  <div class="titulo"><h2>Elige la rebaja</h2><button type="button" class="enlace" id="reiniciar-rebaja">Reiniciar</button></div>
+  <div class="mandos" id="elige-rebaja">
+    <div class="tasa">
+      <div><button type="button" class="nombre" data-ficha="imp" title="Ver un ejemplo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7" cy="7" r="3"/><circle cx="17" cy="17" r="3"/></svg><span id="n-tasa">Impuesto a empresas</span><i aria-hidden="true">?</i></button><b id="tasa-valor"></b></div>
+      <input type="range" id="tasa" min="12" max="27" step="0.5" aria-labelledby="n-tasa">
+      <div id="marcas"></div>
+    </div>
+  </div>
+  <div class="acciones"><button type="button" class="boton claro" id="bajar-rebaja">Descargar</button><button type="button" class="boton compartir">Compartir</button></div>
+  <input class="copia" readonly hidden aria-label="Enlace a tu rebaja">
+</section>
+
+<section class="tarjeta resultado">
+  <div class="titulo"><h2>Qué pasaría en Chile</h2><span class="etiqueta en-anio"></span></div>
+  <div class="botones" id="temas" role="radiogroup" aria-label="Qué quieres ver"></div>
+  <p class="cifra"><b id="valor"></b> <span id="unidad"></span></p>
+  <p class="detalle" id="contra-ley"></p>
+  <div class="escalera anual" id="escalera-anual" role="group" aria-label="Elige un año"></div>
+  <p class="leyenda"><span><i></i>Ley ya aprobada</span><span id="falta" hidden><i class="falta"></i>Lo que deja de recibir</span><span>Toca un año</span></p>
+  <p class="nota" id="empate"></p>
+</section>
+</div>
+
+<section class="ancho tarjeta comparar" id="comparar-rebajas">
+  <div class="titulo"><h2>Compara rebajas</h2><span class="etiqueta en-anio"></span></div>
+  <p class="frente" id="solo-impuesto"></p>
+  <ul class="lista" id="rebajas"></ul>
+</section>
+</div>
+
+<p id="voz" class="oculto" role="status"></p>
+
+<section class="ancho tarjeta" id="hoy">
+  <h2>Irlanda y Chile hoy</h2>
+  <div class="paises">
+    <div><p class="banderas"><i class="irlanda"></i>Irlanda</p><p><b>335</b> inversiones conseguidas en 2026</p><p>191 fueron fuera de Dublín, la capital.</p><a href="https://www.idaireland.com/latest-news/press-release/ireland%E2%80%99s-position-as-trusted-and-premier-location-for-fdi-growth-and-innovation-strengthens" target="_blank" rel="noopener">Fuente: IDA Ireland</a></div>
+    <div><p class="banderas"><i class="chile"></i>Chile</p><p><b>463</b> proyectos de inversión en 2025</p><p>107 ya estaban en marcha, con 3.886 empleos permanentes.</p><a href="https://www.investchile.gob.cl/es/cartera-investchile-2025/" target="_blank" rel="noopener">Fuente: InvestChile</a></div>
+  </div>
+  <p class="nota">Cada país cuenta de forma distinta, así que no sirven para decir quién va ganando.</p>
+</section>
+
+<section class="ancho tarjeta preguntas">
+  <details>
+    <summary>¿Qué hizo Irlanda?</summary>
+    <p>Hizo muchas cosas a la vez: bajó el impuesto a las empresas, mejoró la educación, buscó empresas de otros países, acordó los sueldos con los sindicatos y ordenó los gastos del Estado. Reducir trámites es una idea pensada para Chile.</p>
+    <h3>Personas sin trabajo en Irlanda, de cada 100</h3>
+    <div class="barras"><span>1993</span><div><i class="hoy" style="--p:1"></i><b>16</b></div><span>2000</span><div><i style="--p:.28"></i><b>4</b></div><span>2012, crisis</span><div><i class="hoy" style="--p:.99"></i><b>16</b></div><span>2025</span><div><i style="--p:.29"></i><b>5</b></div></div>
+    <p><a href="https://www.brookings.edu/wp-content/uploads/2002/01/2002a_bpea_honohan.pdf" target="_blank" rel="noopener">Estudio de Honohan y Walsh</a><a href="https://data.worldbank.org/indicator/SL.UEM.TOTL.ZS?locations=IE-CL" target="_blank" rel="noopener">Datos del Banco Mundial</a></p>
+  </details>
+  <details>
+    <summary>¿Qué no se puede copiar de Irlanda?</summary>
+    <p>Irlanda habla inglés y vende sin trabas al resto de Europa. Chile está más lejos y tiene otras reglas. Un beneficio para las empresas no reemplaza esas ventajas.</p>
+    <p>En Chile, más de la mitad de la inversión que acompaña InvestChile es en energía. Son proyectos que mueven mucho dinero, pero pueden dejar pocos empleos permanentes.</p>
+    <p>Además, el agua, la electricidad y la capacidad de los municipios cambian mucho de una región a otra. Conviene probar en pequeño antes de hacerlo en todo el país.</p>
+  </details>
+  <details>
+    <summary>¿Es seguro que pase esto?</summary>
+    <p><b>No.</b> Son cálculos hechos con estudios, no una promesa. El número grande es el punto medio entre el peor y el mejor caso.</p>
+    <p>Además, Irlanda tuvo ayudas que Chile no tiene: recibió fondos de Europa y partía con más gente sin trabajo. Y en 2012, después de una crisis, volvió a tener 16 personas sin trabajo de cada 100.</p>
+    <p>Bajar el impuesto a 12,5&nbsp;% es lo menos seguro, porque los estudios chilenos miran rebajas más chicas.</p>
+  </details>
+  <details id="fuentes">
+    <summary>¿De dónde salen los números?</summary>
+    <p><b>La línea de Irlanda.</b> Marca los empleos que Chile tendría que sumar para pasar de 9 a 4 personas sin trabajo de cada 100, como Irlanda en el año 2000. Son cerca de 485.000.</p>
+    <p><b>Un poco y Mucho.</b> «Mucho» es la medida completa de cada estudio. «Un poco» es la mitad: la mitad del efecto y la mitad del costo.</p>
+    <p><b>Impuesto.</b> Cada punto menos haría crecer la economía entre 0,3&nbsp;% y 1&nbsp;% en 10 años, según la Comisión Marfán, un grupo de expertos chilenos.</p>
+    <p><b>Ayuda para contratar.</b> Es un descuento de impuestos por cada empleo. Haría crecer la economía entre 0,39&nbsp;% y 1,29&nbsp;% en 10 años, según la Universidad Diego Portales con datos de Hacienda.</p>
+    <p><b>Formación laboral e innovación.</b> Usamos un estudio del FMI sobre Chile, de 2018, con efectos a 10 años. La formación aportaría entre 0,24&nbsp;% y 0,83&nbsp;%, y la innovación entre 0,26&nbsp;% y 1,4&nbsp;%. El mínimo es una reforma como las que suelen hacer otros países. El máximo es acercarse al nivel de los países desarrollados. El propio FMI avisa que puede estar exagerado.</p>
+    <p><b>Trámites.</b> Los estudios no coinciden. La OCDE calcula un 1&nbsp;% en 15 años y Hacienda dice que equivale a bajar el impuesto 4,4 puntos. Usamos la primera cifra como mínimo, llevada a 10 años, y la segunda como máximo.</p>
+    <p><b>Empleos.</b> Es un cálculo propio y aproximado. Entre 1992 y 2019, cuando la economía chilena crecía 1&nbsp;% más, había cerca de 0,4&nbsp;% más de personas trabajando. Esa relación no es exacta: pudo estar entre 0,2&nbsp;% y 0,7&nbsp;%.</p>
+    <p><b>Personas sin trabajo.</b> Contamos a quienes buscan trabajo, de cada 100 que trabajan o buscan. Suponemos que los empleos nuevos serían para ellos. Nunca mostramos menos de 4, que es lo que logró Irlanda.</p>
+    <p><b>Inversión.</b> Cada punto menos de impuesto la subiría entre 2,37&nbsp;% y 4,8&nbsp;% en 10 años. Para las otras medidas no tenemos una cifra, así que suponemos que crece igual que la economía.</p>
+    <p><b>Costo.</b> Bajar el impuesto a 23&nbsp;% le cuesta al Estado un 0,42&nbsp;% de la economía cada año, según la Dirección de Presupuestos. Con los años podría recuperar una parte o todo, y eso se ve en la calculadora de impuestos. La formación cuesta cerca de 0,5&nbsp;% y la innovación 0,4&nbsp;%, según el FMI. La ayuda para contratar, cerca de 0,25&nbsp;%. El costo de reducir trámites no está incluido porque no tenemos una cifra.</p>
+    <p><b>Año a año.</b> Los estudios dan el efecto a 10 años. Para el camino suponemos que cada rebaja se nota de a poco durante 10 años, siempre al mismo ritmo. Por eso, si se aplica más lento, en 2036 se nota menos. Si eliges 3 años, el impuesto sigue el calendario de la ley: 25,5&nbsp;% en 2027, 24&nbsp;% en 2028 y 23&nbsp;% en 2029.</p>
+    <p><b>Invertirían más.</b> «Poco» es la cifra más baja de los estudios, «Mucho» la más alta y «Normal» el punto medio. Vale para la inversión y para cuánto crece la economía.</p>
+    <p><b>Contratarían más.</b> Por cada 1&nbsp;% que crece la economía habría 0,2&nbsp;%, 0,4&nbsp;% o 0,7&nbsp;% más de personas trabajando. Sale del mismo cálculo de los empleos.</p>
+    <p><b>Ganarían más.</b> Si la economía crece, el Estado recibe más impuestos. Por cada 1&nbsp;% recuperaría un 0,13&nbsp;% de la economía según la Dirección de Presupuestos («Poco»), o un 0,16&nbsp;% según la Comisión Marfán («Normal»). «Mucho» es un 0,216&nbsp;%: todo lo que entra de más, si el Estado no gastara nada más.</p>
+    <p><b>Dificultad y plazo.</b> Son opiniones de este proyecto, no de un estudio. La dificultad suma puntos por cada medida: la ayuda para contratar es la más difícil y los trámites, la más fácil. Un impuesto distinto al de la ley cuenta como dificultad alta, porque pide una ley nueva. El plazo es el de la medida más lenta: 3 años para el impuesto, como en la ley, y entre 6 meses y 2 años y medio para las demás.</p>
+    <p><b>Tus planes.</b> Se guardan solo en este navegador. Nadie más los ve, salvo que compartas el enlace.</p>
+    <p><b>Lo que no está.</b> Irlanda también mejoró las escuelas, creó una agencia para traer empresas y acordó los sueldos con los sindicatos. No encontramos un estudio que diga cuánto aportaría cada cosa por separado en Chile.</p>
+    <p><a href="https://ocec.udp.cl/cms/wp-content/uploads/2026/05/I76.pdf" target="_blank" rel="noopener">Impuesto, contratación y trámites: Universidad Diego Portales</a><a href="https://www.imf.org/en/Publications/WP/Issues/2018/12/14/Assessing-the-Macroeconomic-Impact-of-Structural-Reforms-in-Chile-46405" target="_blank" rel="noopener">Formación e innovación: FMI</a><a href="https://ocec.udp.cl/cms/wp-content/uploads/2026/04/DT41.pdf" target="_blank" rel="noopener">Inversión: Universidad Diego Portales</a><a href="https://doi.org/10.1787/efad96ce-en" target="_blank" rel="noopener">Trámites: OCDE, página 37</a><a href="https://data.worldbank.org/indicator/SL.EMP.TOTL.SP.ZS?locations=IE-CL" target="_blank" rel="noopener">Empleos: Banco Mundial</a><a href="https://www.dipres.gob.cl/604/articles-416537_doc_pdf.pdf#page=28" target="_blank" rel="noopener">Costo: Dirección de Presupuestos, página 28</a><a href="https://www.dipres.gob.cl/604/articles-416537_doc_pdf.pdf#page=45" target="_blank" rel="noopener">Lo que recupera el Estado: Dirección de Presupuestos, página 45</a><a href="https://www.sii.cl/noticias/2026/191026noti01pcr.htm" target="_blank" rel="noopener">Rebaja a 23&nbsp;%: Servicio de Impuestos Internos</a></p>
+  </details>
+</section>
+</main>
+
+<footer class="ancho">Proyecto BRIGID · Chile e Irlanda <a href="https://proyectobrigid.github.io/">Ver la versión anterior</a></footer>
+
+<a id="barra" href="#resultado" hidden><span><b></b> <span></span></span><span>Ver resultado</span></a>
+
+<dialog aria-labelledby="d-titulo"><div class="titulo"><h2 id="d-titulo" tabindex="-1"></h2><button type="button" id="cerrar" aria-label="Cerrar">×</button></div><div id="d-texto"></div></dialog>
+<div id="aviso" role="status" hidden><span></span><button type="button"></button></div>
+
+<script src="montanas.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
